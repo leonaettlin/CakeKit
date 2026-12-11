@@ -3,7 +3,7 @@ require __DIR__ . '/db.php';
 
 // Abfrage 1 als Grundlage: alle Komponenten mit ihrem Typ
 $sql = 'SELECT komponente.komponente_id, komponente.name, komponententyp.name AS typ,
-               komponente.preis, komponente.lagerbestand
+               komponente.preis, komponente.lagerbestand, komponente.bild
         FROM komponente
         INNER JOIN komponententyp ON komponente.typ_id = komponententyp.typ_id';
 
@@ -24,25 +24,24 @@ $komponenten = $stmt->fetchAll();
 
 // Alle Typen für die Filter-Links oben auf der Seite
 $typen = db()->query('SELECT typ_id, name FROM komponententyp ORDER BY typ_id')->fetchAll();
+
+// Rückmeldung nach Speichern oder Löschen (kommt über die URL zurück)
+$meldungen = [
+    'neu'       => 'Die Komponente wurde hinzugefügt.',
+    'gespeichert' => 'Die Änderungen wurden gespeichert.',
+    'geloescht' => 'Die Komponente wurde gelöscht.',
+    'verwendet' => 'Diese Komponente steckt in mindestens einem Kuchen und kann darum nicht gelöscht werden.',
+];
+$meldung = $meldungen[$_GET['meldung'] ?? ''] ?? null;
+
+$titel = 'Komponenten';
+require __DIR__ . '/kopf.php';
 ?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="utf-8">
-    <title>Cakekit – Komponenten</title>
-    <style>
-        body  { font-family: Arial, sans-serif; background: #FBF6EE; color: #5E222C; margin: 2rem; }
-        h1    { margin-top: 0; }
-        nav a { color: #5E222C; margin-right: .8rem; }
-        nav a.aktiv { font-weight: bold; text-decoration: none; border-bottom: 3px solid #D8CC8A; }
-        table { border-collapse: collapse; background: #fff; }
-        th, td { border: 1px solid #e3d9c6; padding: .4rem .8rem; text-align: left; }
-        th    { background: #D8CC8A; }
-        td.zahl { text-align: right; }
-    </style>
-</head>
-<body>
-    <h1>Komponenten</h1>
+    <h1>Komponenten <em>im Cakekit</em></h1>
+
+    <?php if ($meldung): ?>
+        <p class="meldung"><?= htmlspecialchars($meldung) ?></p>
+    <?php endif; ?>
 
     <nav>
         Filter:
@@ -53,19 +52,36 @@ $typen = db()->query('SELECT typ_id, name FROM komponententyp ORDER BY typ_id')-
         <?php endforeach; ?>
     </nav>
 
-    <p><?= count($komponenten) ?> Komponenten</p>
+    <p>
+        <?= count($komponenten) ?> Komponenten
+        &nbsp; <a class="button" href="komponente_form.php">+ Neue Komponente</a>
+    </p>
 
     <table>
         <tr>
-            <th>ID</th><th>Name</th><th>Typ</th><th>Preis (CHF)</th><th>Lager</th>
+            <th>Bild</th><th>ID</th><th>Name</th><th>Typ</th><th>Preis (CHF)</th><th>Lager</th><th>Aktionen</th>
         </tr>
         <?php foreach ($komponenten as $k): ?>
             <tr>
+                <td>
+                    <?php if ($k['bild'] && is_file(__DIR__ . '/images/' . $k['bild'])): ?>
+                        <img src="images/<?= htmlspecialchars($k['bild']) ?>" alt="<?= htmlspecialchars($k['name']) ?>">
+                    <?php endif; ?>
+                </td>
                 <td><?= htmlspecialchars($k['komponente_id']) ?></td>
                 <td><?= htmlspecialchars($k['name']) ?></td>
                 <td><?= htmlspecialchars($k['typ']) ?></td>
                 <td class="zahl"><?= htmlspecialchars($k['preis']) ?></td>
                 <td class="zahl"><?= htmlspecialchars($k['lagerbestand']) ?></td>
+                <td>
+                    <a href="komponente_form.php?id=<?= (int)$k['komponente_id'] ?>">Bearbeiten</a>
+                    <!-- Löschen nur per POST-Formular, nie über einen Link -->
+                    <form class="inline" method="post" action="komponente_loeschen.php"
+                          onsubmit="return confirm('Diese Komponente wirklich löschen?');">
+                        <input type="hidden" name="id" value="<?= (int)$k['komponente_id'] ?>">
+                        <button type="submit" class="loeschen">Löschen</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>

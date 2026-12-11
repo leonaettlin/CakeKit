@@ -1,0 +1,56 @@
+/* Cakekit CD: Senf #D8CC8A, Kakao #5E222C, Puderrosa, Creme, Malve
+   Schriften: Oswald (Titel), Instrument Serif (Akzent), Archivo (Text) */
+:root {
+    --senf: #D8CC8A;
+    --kakao: #5E222C;
+    --puderrosa: #EBCFCF;
+    --creme: #FBF6EE;
+    --malve: #A8738B;
+}
+body {
+    font-family: 'Archivo', Arial, sans-serif;
+    background: var(--creme);
+    color: var(--kakao);
+    margin: 2rem;
+}
+h1, h2, th, .button {
+    font-family: 'Oswald', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+h1 { margin-top: 0; }
+h1 em { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; }
+a { color: var(--kakao); }
+
+nav a { margin-right: .8rem; }
+nav a.aktiv { font-weight: bold; text-decoration: none; border-bottom: 3px solid var(--senf); }
+
+table { border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #e3d9c6; padding: .4rem .8rem; text-align: left; vertical-align: middle; }
+th { background: var(--senf); font-weight: 500; }
+td.zahl { text-align: right; }
+td img { width: 50px; height: 50px; object-fit: cover; display: block; }
+
+.button, button {
+    display: inline-block;
+    background: var(--kakao);
+    color: #fff;
+    border: 0;
+    padding: .45rem .9rem;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: 'Oswald', Arial, sans-serif;
+}
+button.loeschen { background: var(--malve); }
+form.inline { display: inline; margin: 0; }
+
+.meldung { background: var(--puderrosa); padding: .6rem 1rem; border-left: 4px solid var(--kakao); }
+.fehler  { background: #f6d5d5; padding: .6rem 1rem; border-left: 4px solid #a00; }
+
+form.formular label { display: block; margin-top: .8rem; font-weight: bold; }
+form.formular input[type=text],
+form.formular input[type=number],
+form.formular select,
+form.formular textarea { width: 100%; max-width: 420px; padding: .4rem; font-family: inherit; }
+form.formular .checkbox { font-weight: normal; display: inline-block; margin-right: 1rem; }
+form.formular .aktionen { margin-top: 1.2rem; }
