@@ -1,0 +1,10 @@
+-- 03 Kunde
+CREATE TABLE kunde (
+    kunde_id INT AUTO_INCREMENT PRIMARY KEY,
+    vorname VARCHAR(255) NOT NULL,
+    nachname VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    strasse VARCHAR(255) NOT NULL,
+    plz VARCHAR(10) NOT NULL,
+    ort VARCHAR(255) NOT NULL
+);
