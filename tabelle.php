@@ -3,13 +3,16 @@ require __DIR__ . '/db.php';
 $tabellen = require __DIR__ . '/tabellen.php';
 
 // Welche Tabelle soll angezeigt werden? z.B. tabelle.php?t=kunde
-// Nur Namen aus tabellen.php sind erlaubt, alles andere wird abgelehnt.
+// Tabellennamen kann man nicht mit ? übergeben. Darum prüfen wir den Namen aus der URL:
+// Er muss in der Liste von SHOW TABLES stehen und in tabellen.php beschrieben sein.
 $t = $_GET['t'] ?? '';
-if (!isset($tabellen[$t])) {
+$vorhanden = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array($t, $vorhanden, true) || !isset($tabellen[$t])) {
     http_response_code(404);
     $titel = 'Nicht gefunden';
     require __DIR__ . '/kopf.php';
-    echo '<p class="fehler">Diese Tabelle gibt es nicht.</p><p><a href="verwaltung.php">← Zur Verwaltung</a></p></body></html>';
+    echo '<p class="fehler">Diese Tabelle gibt es nicht.</p><p><a href="verwaltung.php">← Zur Verwaltung</a></p>';
+    require __DIR__ . '/fuss.php';
     exit;
 }
 $info = $tabellen[$t];
@@ -18,19 +21,20 @@ $pk = $info['pk'];
 // SELECT zusammenbauen: alle Spalten der Tabelle
 // und für jeden Fremdschlüssel einen LEFT JOIN, damit statt der ID ein Name erscheint
 // (z.B. bei Bestellungen der Name des Kunden statt kunde_id 3)
-$spalten = ["$t.$pk"];
+// Tabellen- und Spaltennamen stehen in Backticks `...`, so wie es die Anleitung verlangt.
+$spalten = ["`$t`.`$pk`"];
 $joins = [];
 foreach ($info['felder'] as $feld => $f) {
-    $spalten[] = "$t.$feld";
+    $spalten[] = "`$t`.`$feld`";
     if ($f['typ'] === 'fk') {
         $ziel = $f['fk'];                      // Tabelle, auf die der Fremdschlüssel zeigt
         $zielPk = $tabellen[$ziel]['pk'];
         $alias = 'j_' . $feld;                 // eigener Name pro JOIN, z.B. j_kunde_id
-        $joins[] = "LEFT JOIN $ziel AS $alias ON $alias.$zielPk = $t.$feld";
-        $spalten[] = str_replace('{t}', $alias, $tabellen[$ziel]['anzeige']) . " AS {$feld}_anzeige";
+        $joins[] = "LEFT JOIN `$ziel` AS `$alias` ON `$alias`.`$zielPk` = `$t`.`$feld`";
+        $spalten[] = str_replace('{t}', "`$alias`", $tabellen[$ziel]['anzeige']) . " AS `{$feld}_anzeige`";
     }
 }
-$sql = 'SELECT ' . implode(', ', $spalten) . " FROM $t " . implode(' ', $joins) . " ORDER BY $t.$pk";
+$sql = 'SELECT ' . implode(', ', $spalten) . " FROM `$t` " . implode(' ', $joins) . " ORDER BY `$t`.`$pk`";
 $zeilen = db()->query($sql)->fetchAll();
 
 // Einen Wert für die Tabelle lesbar machen
@@ -100,8 +104,8 @@ require __DIR__ . '/kopf.php';
                     <td>
                         <a href="eintrag.php?t=<?= $t ?>&amp;id=<?= (int)$z[$pk] ?>">Bearbeiten</a>
                         <!-- Löschen nur per POST-Formular, nie über einen Link -->
-                        <form class="inline" method="post" action="eintrag_loeschen.php"
-                              onsubmit="return confirm('Diesen Eintrag wirklich löschen?');">
+                        <!-- Die Nachfrage vor dem Löschen macht js/main.js (Klasse loeschen-form) -->
+                        <form class="inline loeschen-form" method="post" action="eintrag_loeschen.php">
                             <input type="hidden" name="t" value="<?= $t ?>">
                             <input type="hidden" name="id" value="<?= (int)$z[$pk] ?>">
                             <button type="submit" class="loeschen">Löschen</button>
@@ -112,21 +116,5 @@ require __DIR__ . '/kopf.php';
         </tbody>
     </table>
 
-    <script>
-        // Suche ohne Neuladen: blendet alle Zeilen aus, in denen der Suchtext nicht vorkommt
-        const suche = document.getElementById('suche');
-        suche.addEventListener('input', function () {
-            const text = suche.value.toLowerCase();
-            let sichtbar = 0;
-            document.querySelectorAll('#daten tbody tr').forEach(function (zeile) {
-                const passt = zeile.textContent.toLowerCase().includes(text);
-                zeile.hidden = !passt;
-                if (passt) {
-                    sichtbar++;
-                }
-            });
-            document.getElementById('anzahl').textContent = sichtbar + ' Einträge';
-        });
-    </script>
-</body>
-</html>
+    <!-- Die Suche funktioniert mit js/main.js -->
+<?php require __DIR__ . '/fuss.php'; ?>

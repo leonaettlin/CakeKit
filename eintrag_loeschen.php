@@ -8,9 +8,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Nur Tabellen aus tabellen.php sind erlaubt
+// Tabellennamen kann man nicht mit ? übergeben. Darum prüfen wir den Namen
+// gegen die Liste von SHOW TABLES und gegen die Beschreibung in tabellen.php.
 $t = $_POST['t'] ?? '';
-if (!isset($tabellen[$t])) {
+$vorhanden = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array($t, $vorhanden, true) || !isset($tabellen[$t])) {
     header('Location: verwaltung.php');
     exit;
 }
@@ -20,7 +22,7 @@ $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $meldung = '';
 if ($id) {
     try {
-        $stmt = db()->prepare("DELETE FROM $t WHERE $pk = ?");
+        $stmt = db()->prepare("DELETE FROM `$t` WHERE `$pk` = ?");
         $stmt->execute([$id]);
         $meldung = 'geloescht';
     } catch (PDOException $e) {

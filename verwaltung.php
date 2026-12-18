@@ -12,7 +12,7 @@ $gruppen = [
 // Anzahl Einträge pro Tabelle (die Namen kommen aus tabellen.php, nicht aus der URL)
 $anzahl = [];
 foreach (array_keys($tabellen) as $t) {
-    $anzahl[$t] = db()->query("SELECT COUNT(*) FROM $t")->fetchColumn();
+    $anzahl[$t] = db()->query("SELECT COUNT(*) FROM `$t`")->fetchColumn();
 }
 
 $titel = 'Verwaltung';
@@ -32,5 +32,4 @@ require __DIR__ . '/kopf.php';
             <?php endforeach; ?>
         </div>
     <?php endforeach; ?>
-</body>
-</html>
+<?php require __DIR__ . '/fuss.php'; ?>

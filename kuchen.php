@@ -96,5 +96,4 @@ require __DIR__ . '/kopf.php';
             </tr>
         <?php endforeach; ?>
     </table>
-</body>
-</html>
+<?php require __DIR__ . '/fuss.php'; ?>

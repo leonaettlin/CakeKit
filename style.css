@@ -111,3 +111,11 @@ form.formular .aktionen { margin-top: 1.2rem; }
 .werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .werkzeuge input[type=search] { padding: .4rem; font-family: inherit; min-width: 220px; border: 1px solid #e3d9c6; }
 .kachel { color: var(--kakao); }
+
+/* Seitenfuss */
+footer.fuss {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 3px solid var(--senf);
+    font-size: .9rem;
+}

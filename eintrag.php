@@ -5,8 +5,11 @@ $tabellen = require __DIR__ . '/tabellen.php';
 // Ein Formular für alle Tabellen:
 //   eintrag.php?t=kunde        -> neuen Kunden einfügen (INSERT)
 //   eintrag.php?t=kunde&id=3   -> Kunde 3 bearbeiten (UPDATE)
+// Tabellennamen kann man nicht mit ? übergeben. Darum prüfen wir den Namen aus der URL
+// gegen die Liste von SHOW TABLES und gegen die Beschreibung in tabellen.php.
 $t = $_GET['t'] ?? '';
-if (!isset($tabellen[$t])) {
+$vorhanden = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array($t, $vorhanden, true) || !isset($tabellen[$t])) {
     http_response_code(404);
     die('Diese Tabelle gibt es nicht.');
 }
@@ -22,7 +25,7 @@ foreach ($info['felder'] as $feld => $f) {
 
 // Beim Bearbeiten die bestehenden Werte aus der Datenbank holen
 if ($id) {
-    $stmt = db()->prepare("SELECT * FROM $t WHERE $pk = ?");
+    $stmt = db()->prepare("SELECT * FROM `$t` WHERE `$pk` = ?");
     $stmt->execute([$id]);
     $werte = $stmt->fetch();
     if (!$werte) {
@@ -111,15 +114,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             if ($id) {
                 // UPDATE kunde SET vorname = ?, nachname = ?, ... WHERE kunde_id = ?
-                $set = implode(', ', array_map(fn($feld) => "$feld = ?", $felder));
-                $stmt = db()->prepare("UPDATE $t SET $set WHERE $pk = ?");
+                $set = implode(', ', array_map(fn($feld) => "`$feld` = ?", $felder));
+                $stmt = db()->prepare("UPDATE `$t` SET $set WHERE `$pk` = ?");
                 $daten[] = $id;
                 $stmt->execute($daten);
                 $meldung = 'gespeichert';
             } else {
                 // INSERT INTO kunde (vorname, nachname, ...) VALUES (?, ?, ...)
                 $platzhalter = implode(', ', array_fill(0, count($felder), '?'));
-                $stmt = db()->prepare("INSERT INTO $t (" . implode(', ', $felder) . ") VALUES ($platzhalter)");
+                $spaltenliste = implode(', ', array_map(fn($feld) => "`$feld`", $felder));
+                $stmt = db()->prepare("INSERT INTO `$t` ($spaltenliste) VALUES ($platzhalter)");
                 $stmt->execute($daten);
                 $meldung = 'neu';
             }
@@ -145,9 +149,9 @@ $optionen = [];
 foreach ($info['felder'] as $feld => $f) {
     if ($f['typ'] === 'fk') {
         $ziel = $f['fk'];
-        $anzeige = str_replace('{t}', $ziel, $tabellen[$ziel]['anzeige']);
-        $optionen[$feld] = db()->query("SELECT {$tabellen[$ziel]['pk']} AS id, $anzeige AS text
-                                        FROM $ziel ORDER BY text")->fetchAll();
+        $anzeige = str_replace('{t}', "`$ziel`", $tabellen[$ziel]['anzeige']);
+        $optionen[$feld] = db()->query("SELECT `{$tabellen[$ziel]['pk']}` AS id, $anzeige AS text
+                                        FROM `$ziel` ORDER BY text")->fetchAll();
     }
 }
 
@@ -216,5 +220,4 @@ require __DIR__ . '/kopf.php';
             &nbsp; <a href="tabelle.php?t=<?= $t ?>">Abbrechen</a>
         </div>
     </form>
-</body>
-</html>
+<?php require __DIR__ . '/fuss.php'; ?>

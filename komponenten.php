@@ -76,8 +76,8 @@ require __DIR__ . '/kopf.php';
                 <td>
                     <a href="komponente_form.php?id=<?= (int)$k['komponente_id'] ?>">Bearbeiten</a>
                     <!-- Löschen nur per POST-Formular, nie über einen Link -->
-                    <form class="inline" method="post" action="komponente_loeschen.php"
-                          onsubmit="return confirm('Diese Komponente wirklich löschen?');">
+                    <!-- Die Nachfrage vor dem Löschen macht js/main.js (Klasse loeschen-form) -->
+                    <form class="inline loeschen-form" method="post" action="komponente_loeschen.php">
                         <input type="hidden" name="id" value="<?= (int)$k['komponente_id'] ?>">
                         <button type="submit" class="loeschen">Löschen</button>
                     </form>
@@ -87,5 +87,4 @@ require __DIR__ . '/kopf.php';
     </table>
 
     <p><a href="index.php">← Zur Startseite</a></p>
-</body>
-</html>
+<?php require __DIR__ . '/fuss.php'; ?>

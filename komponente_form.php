@@ -123,5 +123,4 @@ require __DIR__ . '/kopf.php';
             &nbsp; <a href="komponenten.php">Abbrechen</a>
         </div>
     </form>
-</body>
-</html>
+<?php require __DIR__ . '/fuss.php'; ?>
