@@ -99,8 +99,15 @@ form.inline { display: inline; margin: 0; }
 
 form.formular label { display: block; margin-top: .8rem; font-weight: bold; }
 form.formular input[type=text],
+form.formular input[type=email],
+form.formular input[type=date],
 form.formular input[type=number],
 form.formular select,
 form.formular textarea { width: 100%; max-width: 420px; padding: .4rem; font-family: inherit; }
 form.formular .checkbox { font-weight: normal; display: inline-block; margin-right: 1rem; }
 form.formular .aktionen { margin-top: 1.2rem; }
+
+/* Verwaltung: Werkzeugleiste mit Neu-Knopf und Suche */
+.werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.werkzeuge input[type=search] { padding: .4rem; font-family: inherit; min-width: 220px; border: 1px solid #e3d9c6; }
+.kachel { color: var(--kakao); }

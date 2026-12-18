@@ -29,6 +29,13 @@ require __DIR__ . '/kopf.php';
 ?>
     <h1>Bestellungen <em>im Überblick</em></h1>
 
+    <p class="werkzeuge">
+        <a class="button" href="tabelle.php?t=bestellung">Bestellungen bearbeiten</a>
+        <a class="button" href="tabelle.php?t=kuchen_bestellung">Kuchen zuordnen</a>
+        <a class="button" href="tabelle.php?t=rechnung">Rechnungen</a>
+        <a class="button" href="tabelle.php?t=kunde">Kunden</a>
+    </p>
+
     <table>
         <tr>
             <th>Nr.</th><th>Bestellt am</th><th>Lieferung</th><th>Kunde</th><th>Kuchen</th><th>Status</th><th>Rechnung</th>
