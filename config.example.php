@@ -3,7 +3,7 @@
 return [
     'host' => 'amsa-dietschy.bbzwinf.ch',
     'port' => 3306,
-    'db'   => 'EUER_DATENBANKNAME',
-    'user' => 'DEIN_BENUTZER',
-    'pass' => 'DEIN_PASSWORT',
+    'db'   => 'cakekit',
+    'user' => 'cakekit',
+    'pass' => 'CakeKit2026',
 ];
