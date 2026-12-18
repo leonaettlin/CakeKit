@@ -86,6 +86,6 @@ require __DIR__ . '/kopf.php';
         <?php endforeach; ?>
     </table>
 
-    <p><a href="index.php">← Zur Tabellenliste</a></p>
+    <p><a href="index.php">← Zur Startseite</a></p>
 </body>
 </html>

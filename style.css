@@ -1,17 +1,17 @@
-/* Cakekit CD: Senf #D8CC8A, Kakao #5E222C, Puderrosa, Creme, Malve
+/* Cakekit CD (Richtung Brownie): Senf, Puderrosa, Creme, Malve, Kakao
    Schriften: Oswald (Titel), Instrument Serif (Akzent), Archivo (Text) */
 :root {
     --senf: #D8CC8A;
     --kakao: #5E222C;
-    --puderrosa: #EBCFCF;
-    --creme: #FBF6EE;
-    --malve: #A8738B;
+    --puderrosa: #F4B8C8;
+    --creme: #FBF1E4;
+    --malve: #9A4659;
 }
 body {
     font-family: 'Archivo', Arial, sans-serif;
     background: var(--creme);
     color: var(--kakao);
-    margin: 2rem;
+    margin: 0 2rem 3rem;
 }
 h1, h2, th, .button {
     font-family: 'Oswald', Arial, sans-serif;
@@ -19,17 +19,67 @@ h1, h2, th, .button {
     letter-spacing: .03em;
 }
 h1 { margin-top: 0; }
-h1 em { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; }
+h2 { margin-top: 2rem; }
+h1 em, h2 em { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; font-weight: 400; }
 a { color: var(--kakao); }
 
+/* Seitenkopf mit Logo und Hauptmenü */
+header.kopf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--senf);
+}
+.logo { text-decoration: none; }
+.logo img { height: 48px; display: block; }
+.wortmarke {
+    font-family: 'Oswald', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+nav.hauptmenue { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+nav.hauptmenue a {
+    font-family: 'Oswald', Arial, sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin: 0;
+}
+
+/* Filter-Links und aktiver Menüpunkt */
 nav a { margin-right: .8rem; }
 nav a.aktiv { font-weight: bold; text-decoration: none; border-bottom: 3px solid var(--senf); }
 
+/* Startseite */
+.hero {
+    background: var(--puderrosa);
+    padding: 2rem;
+    max-width: 760px;
+}
+.hero p { font-size: 1.1rem; line-height: 1.5; margin-bottom: 0; }
+.kacheln { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.kachel {
+    background: var(--senf);
+    padding: 1.2rem 1.5rem;
+    min-width: 160px;
+    text-decoration: none;
+    font-family: 'Oswald', Arial, sans-serif;
+    text-transform: uppercase;
+}
+.kachel .zahl { display: block; font-size: 2.4rem; font-weight: 600; }
+
+/* Tabellen */
 table { border-collapse: collapse; background: #fff; }
 th, td { border: 1px solid #e3d9c6; padding: .4rem .8rem; text-align: left; vertical-align: middle; }
 th { background: var(--senf); font-weight: 500; }
 td.zahl { text-align: right; }
 td img { width: 50px; height: 50px; object-fit: cover; display: block; }
+tr.total td { font-weight: bold; background: var(--creme); }
 
 .button, button {
     display: inline-block;
