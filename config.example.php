@@ -5,5 +5,5 @@ return [
     'port' => 3306,
     'db'   => 'cakekit',
     'user' => 'cakekit',
-    'pass' => 'CakeKit2026',
+    'pass' => 'DEIN_PASSWORT',
 ];
