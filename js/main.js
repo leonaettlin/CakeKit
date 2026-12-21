@@ -14,12 +14,13 @@ document.querySelectorAll('form.loeschen-form').forEach(function (formular) {
 
 // 2. Suche in einer Tabelle (nur auf Seiten mit einem Suchfeld id="suche")
 // Blendet alle Zeilen aus, in denen der Suchtext nicht vorkommt. Die Seite wird dabei nicht neu geladen.
+// Zwischenzeilen mit der Klasse "gruppe" (z.B. "Form") bleiben immer sichtbar.
 const suche = document.getElementById('suche');
 if (suche) {
     suche.addEventListener('input', function () {
         const text = suche.value.toLowerCase();
         let sichtbar = 0;
-        document.querySelectorAll('#daten tbody tr').forEach(function (zeile) {
+        document.querySelectorAll('#daten tbody tr:not(.gruppe)').forEach(function (zeile) {
             const passt = zeile.textContent.toLowerCase().includes(text);
             zeile.hidden = !passt;
             if (passt) {
