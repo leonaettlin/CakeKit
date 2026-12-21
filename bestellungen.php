@@ -16,7 +16,17 @@ $bestellungen = db()->query('SELECT bestellung.bestellung_id, bestellung.bestell
                              LEFT JOIN rechnung ON rechnung.bestellung_id = bestellung.bestellung_id
                              GROUP BY bestellung.bestellung_id, bestellung.bestelldatum, bestellung.lieferdatum,
                                       bestellung.status, kunde.vorname, kunde.nachname, rechnung.bezahlt
-                             ORDER BY bestellung.bestelldatum DESC')->fetchAll();
+                             ORDER BY bestellung.bestelldatum DESC, bestellung.bestellung_id DESC')->fetchAll();
+
+// Total pro Bestellung: Summe aus Menge × Preis aller Komponenten aller Kuchen der Bestellung
+// FETCH_KEY_PAIR macht daraus ein Array: bestellung_id => Total
+$totale = db()->query('SELECT kuchen_bestellung.bestellung_id, SUM(kuchen_komponente.menge * komponente.preis)
+                       FROM kuchen_bestellung
+                       INNER JOIN kuchen_komponente ON kuchen_komponente.kuchen_id = kuchen_bestellung.kuchen_id
+                       INNER JOIN komponente ON kuchen_komponente.komponente_id = komponente.komponente_id
+                       GROUP BY kuchen_bestellung.bestellung_id')->fetchAll(PDO::FETCH_KEY_PAIR);
+
+$meldung = ($_GET['meldung'] ?? '') === 'geloescht' ? 'Die Bestellung wurde gelöscht.' : null;
 
 // Datum aus der Datenbank (2026-12-04) im Schweizer Format anzeigen (04.12.2026)
 function datum(?string $d): string
@@ -29,7 +39,12 @@ require __DIR__ . '/kopf.php';
 ?>
     <h1>Bestellungen <em>im Überblick</em></h1>
 
+    <?php if ($meldung): ?>
+        <p class="meldung"><?= htmlspecialchars($meldung) ?></p>
+    <?php endif; ?>
+
     <p class="werkzeuge">
+        <a class="button" href="bestellung_neu.php">+ Neue Bestellung</a>
         <a class="button" href="tabelle.php?t=bestellung">Bestellungen bearbeiten</a>
         <a class="button" href="tabelle.php?t=kuchen_bestellung">Kuchen zuordnen</a>
         <a class="button" href="tabelle.php?t=rechnung">Rechnungen</a>
@@ -38,7 +53,7 @@ require __DIR__ . '/kopf.php';
 
     <table>
         <tr>
-            <th>Nr.</th><th>Bestellt am</th><th>Lieferung</th><th>Kunde</th><th>Kuchen</th><th>Status</th><th>Rechnung</th>
+            <th>Nr.</th><th>Bestellt am</th><th>Lieferung</th><th>Kunde</th><th>Kuchen</th><th>Total (CHF)</th><th>Status</th><th>Rechnung</th><th>Details</th>
         </tr>
         <?php foreach ($bestellungen as $b): ?>
             <?php
@@ -57,8 +72,10 @@ require __DIR__ . '/kopf.php';
                 <td><?= datum($b['lieferdatum']) ?></td>
                 <td><?= htmlspecialchars($b['vorname'] . ' ' . $b['nachname']) ?></td>
                 <td><?= htmlspecialchars($b['kuchen'] ?? '–') ?></td>
+                <td class="zahl"><?= number_format($totale[$b['bestellung_id']] ?? 0, 2, '.', '') ?></td>
                 <td><?= htmlspecialchars($b['status']) ?></td>
                 <td><?= $rechnung ?></td>
+                <td><a href="bestellung.php?id=<?= (int)$b['bestellung_id'] ?>">Ansehen</a></td>
             </tr>
         <?php endforeach; ?>
     </table>

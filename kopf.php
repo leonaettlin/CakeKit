@@ -8,6 +8,7 @@ $menue = [
     'komponenten.php'  => 'Komponenten',
     'kuchen.php'       => 'Kuchen',
     'bestellungen.php' => 'Bestellungen',
+    'bestellung_neu.php' => 'Neue Bestellung',
     'verwaltung.php'   => 'Verwaltung',
 ];
 
@@ -16,6 +17,10 @@ $aktiv = basename($_SERVER['SCRIPT_NAME']);
 // Formular und Löschen gehören zum Menüpunkt Komponenten
 if (str_starts_with($aktiv, 'komponente')) {
     $aktiv = 'komponenten.php';
+}
+// Die Detailseite einer Bestellung gehört zum Menüpunkt Bestellungen
+if ($aktiv === 'bestellung.php') {
+    $aktiv = 'bestellungen.php';
 }
 // Tabellen, Formular und Löschen der Verwaltung gehören zum Menüpunkt Verwaltung
 if (in_array($aktiv, ['tabelle.php', 'eintrag.php', 'eintrag_loeschen.php'], true)) {

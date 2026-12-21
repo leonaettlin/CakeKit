@@ -26,6 +26,7 @@ require __DIR__ . '/kopf.php';
         <p>Bei Cakekit stellst du deinen Kuchen aus über 50 Komponenten selbst zusammen:
            Form, Boden, Füllung, Glasur und Dekoration. Wir liefern ein Backpaket mit allen
            Zutaten portioniert und einer passenden Anleitung.</p>
+        <p><a class="button" href="bestellung_neu.php">Jetzt Kuchen zusammenstellen</a></p>
     </section>
 
     <div class="kacheln">

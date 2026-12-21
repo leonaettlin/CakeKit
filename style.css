@@ -119,3 +119,26 @@ footer.fuss {
     border-top: 3px solid var(--senf);
     font-size: .9rem;
 }
+
+/* Bestellformular */
+.bestellformular fieldset { border: 2px solid var(--senf); background: #fff; padding: 1rem 1.2rem 1.4rem; margin-bottom: 1.5rem; max-width: 980px; }
+.bestellformular legend { font-family: 'Oswald', Arial, sans-serif; text-transform: uppercase; font-size: 1.2rem; padding: 0 .4rem; }
+.bestellformular h3 { font-family: 'Oswald', Arial, sans-serif; text-transform: uppercase; margin: 1.4rem 0 .5rem; }
+.hinweis { font-family: 'Archivo', Arial, sans-serif; text-transform: none; font-size: .85rem; font-weight: normal; }
+.feldtitel { font-weight: bold; margin: .8rem 0 .3rem; }
+.auswahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .6rem; }
+form.formular label.option {
+    display: flex; flex-direction: column; gap: .2rem; margin: 0;
+    border: 1px solid #e3d9c6; background: var(--creme); padding: .5rem; cursor: pointer; font-weight: normal;
+}
+label.option img { width: 100%; height: 90px; object-fit: cover; }
+label.option .name { font-weight: bold; }
+label.option .preis { font-size: .9rem; }
+label.option:has(input:checked) { border: 2px solid var(--kakao); background: var(--puderrosa); }
+label.option.ausverkauft { opacity: .5; cursor: not-allowed; }
+p.total { font-family: 'Oswald', Arial, sans-serif; font-size: 1.5rem; text-transform: uppercase; }
+
+/* Detailseite einer Bestellung */
+.spalten { display: flex; flex-wrap: wrap; gap: 2rem; }
+.spalten > div { min-width: 220px; }
+.werkzeuge form.inline { display: inline-flex; align-items: center; gap: .4rem; margin-right: .6rem; }

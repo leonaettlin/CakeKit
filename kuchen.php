@@ -49,6 +49,7 @@ require __DIR__ . '/kopf.php';
     <h1>Kuchen <em>im Cakekit</em></h1>
 
     <p class="werkzeuge">
+        <a class="button" href="bestellung_neu.php">+ Kuchen zusammenstellen und bestellen</a>
         <a class="button" href="tabelle.php?t=kuchen">Kuchen bearbeiten</a>
         <a class="button" href="tabelle.php?t=kuchen_komponente">Zusammensetzung bearbeiten</a>
         <a class="button" href="tabelle.php?t=kuchen_anlass">Anlässe zuordnen</a>

@@ -29,3 +29,26 @@ if (suche) {
         document.getElementById('anzahl').textContent = sichtbar + ' Einträge';
     });
 }
+
+// 3. Bestellformular: Total live ausrechnen
+// Jede Komponente hat ihren Preis im Attribut data-preis. Bei jeder Änderung zählen wir alle angehakten zusammen.
+const bestellformular = document.querySelector('.bestellformular');
+if (bestellformular) {
+    function totalRechnen() {
+        let total = 0;
+        bestellformular.querySelectorAll('input[data-preis]:checked').forEach(function (feld) {
+            total += parseFloat(feld.dataset.preis);
+        });
+        document.getElementById('total').textContent = total.toFixed(2);
+    }
+    bestellformular.addEventListener('change', totalRechnen);
+    totalRechnen();
+
+    // 4. Die Felder für einen neuen Kunden nur zeigen, wenn "neuer Kunde" gewählt ist
+    const kundeAuswahl = document.getElementById('kunde_id');
+    function kundenfelderZeigen() {
+        document.getElementById('neuer-kunde').hidden = (kundeAuswahl.value !== 'neu');
+    }
+    kundeAuswahl.addEventListener('change', kundenfelderZeigen);
+    kundenfelderZeigen();
+}
