@@ -10,9 +10,9 @@ $vorhanden = db()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
 if (!in_array($t, $vorhanden, true) || !isset($tabellen[$t])) {
     http_response_code(404);
     $titel = 'Nicht gefunden';
-    require __DIR__ . '/kopf.php';
+    require __DIR__ . '/header.php';
     echo '<p class="fehler">Diese Tabelle gibt es nicht.</p><p><a href="verwaltung.php">← Zur Verwaltung</a></p>';
-    require __DIR__ . '/fuss.php';
+    require __DIR__ . '/footer.php';
     exit;
 }
 $info = $tabellen[$t];
@@ -69,7 +69,7 @@ $meldungen = [
 $meldung = $meldungen[$_GET['meldung'] ?? ''] ?? null;
 
 $titel = $info['titel'];
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <p><a href="verwaltung.php">← Verwaltung</a></p>
     <h1><?= htmlspecialchars($info['titel']) ?></h1>
@@ -117,4 +117,4 @@ require __DIR__ . '/kopf.php';
     </table>
 
     <!-- Die Suche funktioniert mit js/main.js -->
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

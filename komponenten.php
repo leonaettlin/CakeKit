@@ -43,7 +43,7 @@ $meldungen = [
 $meldung = $meldungen[$_GET['meldung'] ?? ''] ?? null;
 
 $titel = 'Komponenten';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <h1>Komponenten <em>im Cakekit</em></h1>
 
@@ -133,4 +133,4 @@ require __DIR__ . '/kopf.php';
     </table>
 
     <p><a href="index.php">← Zur Startseite</a></p>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

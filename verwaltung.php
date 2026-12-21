@@ -16,7 +16,7 @@ foreach (array_keys($tabellen) as $t) {
 }
 
 $titel = 'Verwaltung';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <h1>Verwaltung <em>aller Tabellen</em></h1>
     <p>Hier kannst du jede Tabelle aus dem ER-Diagramm ansehen, Einträge neu anlegen, bearbeiten und löschen.</p>
@@ -32,4 +32,4 @@ require __DIR__ . '/kopf.php';
             <?php endforeach; ?>
         </div>
     <?php endforeach; ?>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

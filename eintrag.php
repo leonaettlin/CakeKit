@@ -156,7 +156,7 @@ foreach ($info['felder'] as $feld => $f) {
 }
 
 $titel = $info['einzahl'] . ($id ? ' bearbeiten' : ' neu');
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <p><a href="tabelle.php?t=<?= $t ?>">← <?= htmlspecialchars($info['titel']) ?></a></p>
     <h1><?= htmlspecialchars($info['einzahl']) ?> <em><?= $id ? 'bearbeiten' : 'neu' ?></em></h1>
@@ -220,4 +220,4 @@ require __DIR__ . '/kopf.php';
             &nbsp; <a href="tabelle.php?t=<?= $t ?>">Abbrechen</a>
         </div>
     </form>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

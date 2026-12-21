@@ -80,7 +80,7 @@ $meldungen = [
 $meldung = $meldungen[$_GET['meldung'] ?? ''] ?? null;
 
 $titel = $b ? 'Bestellung ' . $b['bestellung_id'] : 'Bestellung';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <p><a href="bestellungen.php">← Alle Bestellungen</a></p>
 
@@ -177,4 +177,4 @@ require __DIR__ . '/kopf.php';
             </form>
         </div>
     <?php endif; ?>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

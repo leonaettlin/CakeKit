@@ -192,7 +192,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titel = 'Neue Bestellung';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <h1>Neue Bestellung <em>aufgeben</em></h1>
 
@@ -284,4 +284,4 @@ require __DIR__ . '/kopf.php';
             &nbsp; <a href="bestellungen.php">Abbrechen</a>
         </div>
     </form>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

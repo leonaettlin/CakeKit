@@ -44,7 +44,7 @@ if ($id) {
 }
 
 $titel = 'Kuchen';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <h1>Kuchen <em>im Cakekit</em></h1>
 
@@ -97,4 +97,4 @@ require __DIR__ . '/kopf.php';
             </tr>
         <?php endforeach; ?>
     </table>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

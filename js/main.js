@@ -1,5 +1,5 @@
 // Kleine JavaScript-Funktionen für alle Seiten.
-// Die Datei wird in fuss.php ganz unten eingebunden, also erst wenn die Seite geladen ist.
+// Die Datei wird in footer.php ganz unten eingebunden, also erst wenn die Seite geladen ist.
 
 // 1. Lösch-Bestätigung
 // Jedes Formular mit der Klasse "loeschen-form" fragt vor dem Absenden nach.

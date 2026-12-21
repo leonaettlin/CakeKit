@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titel = $id ? 'Komponente bearbeiten' : 'Neue Komponente';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <h1><?= htmlspecialchars($titel) ?></h1>
 
@@ -123,4 +123,4 @@ require __DIR__ . '/kopf.php';
             &nbsp; <a href="komponenten.php">Abbrechen</a>
         </div>
     </form>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

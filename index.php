@@ -19,7 +19,7 @@ $typen = db()->query('SELECT komponententyp.typ_id, komponententyp.name AS typ,
                       ORDER BY komponententyp.typ_id')->fetchAll();
 
 $titel = 'Start';
-require __DIR__ . '/kopf.php';
+require __DIR__ . '/header.php';
 ?>
     <section class="hero">
         <h1>Dein Kuchen, Schicht für <em>Schicht</em></h1>
@@ -55,4 +55,4 @@ require __DIR__ . '/kopf.php';
             </tr>
         <?php endforeach; ?>
     </table>
-<?php require __DIR__ . '/fuss.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>
