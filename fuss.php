@@ -5,6 +5,6 @@
 <footer class="fuss">
     Cakekit – Projektarbeit M290, BBZW Sursee
 </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=<?= filemtime(__DIR__ . '/js/main.js') ?>"></script>
 </body>
 </html>

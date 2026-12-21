@@ -37,7 +37,8 @@ if (in_array($aktiv, ['tabelle.php', 'eintrag.php', 'eintrag_loeschen.php'], tru
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <!-- ?v= mit dem Änderungsdatum: Nach jedem Pull lädt der Browser die neue style.css statt der alten aus dem Cache -->
+    <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 </head>
 <body>
 <header class="kopf">
