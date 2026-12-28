@@ -44,11 +44,10 @@ if (in_array($aktiv, ['tabelle.php', 'eintrag.php', 'eintrag_loeschen.php'], tru
 <header class="kopf">
     <a class="logo" href="index.php">
         <?php if (is_file(__DIR__ . '/images/logo.png')): ?>
-            <img src="images/logo.png" alt="Cakekit">
-        <?php else: ?>
-            <!-- Solange images/logo.png fehlt, steht hier der Name als Text -->
-            <span class="wortmarke">Cakekit</span>
+            <!-- Logo auf weissem Feld, sonst verschwindet die cremefarbene Schicht im Hintergrund -->
+            <img src="images/logo.png" alt="">
         <?php endif; ?>
+        <span class="wortmarke">Cakekit</span>
     </a>
     <nav class="hauptmenue">
         <?php foreach ($menue as $datei => $text): ?>

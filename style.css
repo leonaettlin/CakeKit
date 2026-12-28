@@ -34,8 +34,8 @@ header.kopf {
     margin-bottom: 2rem;
     border-bottom: 3px solid var(--senf);
 }
-.logo { text-decoration: none; }
-.logo img { height: 48px; display: block; }
+.logo { text-decoration: none; display: flex; align-items: center; gap: .7rem; }
+.logo img { height: 52px; width: auto; display: block; background: #fff; border-radius: 10px; padding: 6px; }
 .wortmarke {
     font-family: 'Oswald', Arial, sans-serif;
     font-weight: 600;
