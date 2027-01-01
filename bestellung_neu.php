@@ -23,7 +23,8 @@ $anlaesse = db()->query('SELECT anlass_id, name FROM anlass ORDER BY name')->fet
 $typen = db()->query('SELECT typ_id, name FROM komponententyp ORDER BY typ_id')->fetchAll();
 // Alle Komponenten mit Typ (JOIN), sortiert nach Typ und Name
 $alle = db()->query('SELECT komponente.komponente_id, komponente.typ_id, komponente.name, komponente.preis,
-                            komponente.bild, komponente.lagerbestand, komponente.vegan
+                            komponente.bild, komponente.lagerbestand, komponente.vegan,
+                            komponente.glutenfrei, komponente.enthaelt_nuesse
                      FROM komponente
                      INNER JOIN komponententyp ON komponente.typ_id = komponententyp.typ_id
                      ORDER BY komponente.typ_id, komponente.name')->fetchAll();
@@ -250,8 +251,22 @@ require __DIR__ . '/header.php';
                             <?php if ($k['bild'] && is_file(__DIR__ . '/images/' . $k['bild'])): ?>
                                 <img src="images/<?= htmlspecialchars($k['bild']) ?>" alt="">
                             <?php endif; ?>
-                            <span class="name"><?= htmlspecialchars($k['name']) ?><?= $k['vegan'] ? ' 🌱' : '' ?></span>
+                            <span class="name"><?= htmlspecialchars($k['name']) ?></span>
                             <span class="preis">CHF <?= htmlspecialchars($k['preis']) ?><?= $ausverkauft ? ' – ausverkauft' : '' ?></span>
+                            <?php
+                            // Eigenschaften ausgeschrieben, gleich wie auf der Komponenten-Seite
+                            $eigenschaften = [];
+                            if ($k['vegan'])           { $eigenschaften[] = 'vegan'; }
+                            if ($k['glutenfrei'])      { $eigenschaften[] = 'glutenfrei'; }
+                            if ($k['enthaelt_nuesse']) { $eigenschaften[] = 'enthält Nüsse'; }
+                            ?>
+                            <?php if ($eigenschaften): ?>
+                                <span class="eigenschaften">
+                                    <?php foreach ($eigenschaften as $e): ?>
+                                        <span class="eigenschaft"><?= $e ?></span>
+                                    <?php endforeach; ?>
+                                </span>
+                            <?php endif; ?>
                         </label>
                     <?php endforeach; ?>
                 </div>

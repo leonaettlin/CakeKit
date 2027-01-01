@@ -136,6 +136,8 @@ label.option .name { font-weight: bold; }
 label.option .preis { font-size: .9rem; }
 label.option:has(input:checked) { border: 2px solid var(--kakao); background: var(--puderrosa); }
 label.option.ausverkauft { opacity: .5; cursor: not-allowed; }
+label.option .eigenschaften { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .15rem; }
+label.option .eigenschaft { margin: 0; font-size: .75rem; }
 p.total { font-family: 'Oswald', Arial, sans-serif; font-size: 1.5rem; text-transform: uppercase; }
 
 /* Detailseite einer Bestellung */
