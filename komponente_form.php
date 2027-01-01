@@ -16,7 +16,9 @@ $k = [
 
 // Beim Bearbeiten die bestehenden Werte aus der Datenbank holen
 if ($id) {
-    $stmt = db()->prepare('SELECT * FROM komponente WHERE komponente_id = ?');
+    // Nur die Spalten holen, die das Formular braucht (kein SELECT *)
+    $stmt = db()->prepare('SELECT typ_id, name, beschreibung, preis, bild, lagerbestand, vegan, glutenfrei, enthaelt_nuesse
+                           FROM komponente WHERE komponente_id = ?');
     $stmt->execute([$id]);
     $k = $stmt->fetch();
     if (!$k) {

@@ -25,7 +25,9 @@ foreach ($info['felder'] as $feld => $f) {
 
 // Beim Bearbeiten die bestehenden Werte aus der Datenbank holen
 if ($id) {
-    $stmt = db()->prepare("SELECT * FROM `$t` WHERE `$pk` = ?");
+    // Nur die Spalten holen, die in tabellen.php für dieses Formular stehen (kein SELECT *)
+    $spalten = '`' . implode('`, `', array_keys($info['felder'])) . '`';
+    $stmt = db()->prepare("SELECT $spalten FROM `$t` WHERE `$pk` = ?");
     $stmt->execute([$id]);
     $werte = $stmt->fetch();
     if (!$werte) {
