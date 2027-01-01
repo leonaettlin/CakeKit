@@ -1,4 +1,0 @@
-Hier kommen die Bilder der Komponenten hinein.
-Der Dateiname muss genau so heissen wie in der Spalte komponente.bild,
-zum Beispiel form_rund_klein.jpg.
-Fehlt ein Bild, bleibt die Zelle in komponenten.php einfach leer.
